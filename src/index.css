@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-crypto-darker text-crypto-light font-sans;
+    background: linear-gradient(135deg, #16213E 0%, #1A1A2E 100%);
+    min-height: 100vh;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .crypto-card {
+    @apply bg-crypto-dark/80 backdrop-blur-sm border border-crypto-primary/20 rounded-xl p-6 shadow-xl;
+  }
+  
+  .crypto-button {
+    @apply bg-gradient-to-r from-crypto-primary to-crypto-secondary hover:from-crypto-primary/80 hover:to-crypto-secondary/80 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+  }
+  
+  .crypto-button-secondary {
+    @apply bg-crypto-dark/60 border border-crypto-primary/40 text-crypto-primary hover:bg-crypto-primary/10 hover:border-crypto-primary/60 font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  }
+  
+  .mining-rig {
+    @apply bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-crypto-primary/30 rounded-lg p-4 hover:border-crypto-primary/60 transition-all duration-300;
+  }
+  
+  .progress-bar {
+    @apply w-full bg-crypto-dark/40 rounded-full h-3 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-crypto-primary to-crypto-secondary transition-all duration-500 ease-out;
+  }
+  
+  .crypto-text {
+    @apply font-crypto text-crypto-primary;
+  }
+  
+  .notification {
+    @apply fixed top-4 right-4 bg-crypto-success text-white px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 z-50;
+  }
+  
+  .notification.error {
+    @apply bg-crypto-danger;
+  }
+  
+  .notification.warning {
+    @apply bg-crypto-warning;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animations personnalisées */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px #00D4AA, 0 0 10px #00D4AA, 0 0 15px #00D4AA;
+  }
+  50% { 
+    box-shadow: 0 0 10px #00D4AA, 0 0 20px #00D4AA, 0 0 30px #00D4AA;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
